@@ -600,7 +600,9 @@
       return Date.now() + 2 * 60 * 60 * 1000;
     }
   }
-  function isUnlocked(){ return cairoWallNow() >= unlockWall; }
+  /* مؤقتًا للاختبار: القفل الزمني معطّل، والرمز الصح يفتح في أي وقت */
+  var TIME_LOCK_ENABLED = false;
+  function isUnlocked(){ return !TIME_LOCK_ENABLED || cairoWallNow() >= unlockWall; }
   var waitTimer = null;
   function showWaitNote(){
     var err = $("err");
