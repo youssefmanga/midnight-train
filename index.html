@@ -584,8 +584,8 @@
   }
   startIntroTyping();
 
-  /* القفل الزمني: مفيش فتح قبل 12:12 بالليل بتوقيت القاهرة، 31 ديسمبر 2026 */
-  var unlockWall = Date.UTC(2026, 11, 31, 0, 12, 0);
+  /* القفل الزمني: مفيش فتح قبل 12:12 الظهر بتوقيت القاهرة، 31 ديسمبر 2026 */
+  var unlockWall = Date.UTC(2026, 11, 31, 12, 12, 0);
   function cairoWallNow(){
     try{
       var parts = new Intl.DateTimeFormat("en-CA", {
@@ -607,17 +607,30 @@
     function update(){
       var remainMs = unlockWall - cairoWallNow();
       if(remainMs <= 0){
-        err.textContent = "وصلت الساعة 12:12… دلوقتي تقدري تفتحي الباب ❤️";
+        err.textContent = "وصلت الساعة 12:12 الظهر… دلوقتي تقدري تفتحي الباب ❤️";
         if(waitTimer){ clearInterval(waitTimer); waitTimer = null; }
         chime();
         return;
       }
       var mins = Math.ceil(remainMs / 60000);
-      var left = mins <= 1 ? "فاضل أقل من دقيقة"
-        : mins === 2 ? "فاضل دقيقتين"
-        : mins <= 10 ? "فاضل " + mins + " دقايق"
-        : "فاضل " + mins + " دقيقة";
-      err.textContent = "لازم تستني الساعة 12:12 بتوقيت القاهرة… " + left + ".";
+      var hrs = Math.floor(mins / 60), remMins = mins % 60;
+      var left;
+      if(hrs >= 1){
+        var hrsTxt = hrs === 1 ? "ساعة" : hrs === 2 ? "ساعتين"
+          : hrs <= 10 ? hrs + " ساعات" : hrs + " ساعة";
+        var minsTxt = remMins === 0 ? ""
+          : remMins === 1 ? " ودقيقة"
+          : remMins === 2 ? " ودقيقتين"
+          : remMins <= 10 ? " و" + remMins + " دقايق"
+          : " و" + remMins + " دقيقة";
+        left = "فاضل " + hrsTxt + minsTxt;
+      } else {
+        left = mins <= 1 ? "فاضل أقل من دقيقة"
+          : mins === 2 ? "فاضل دقيقتين"
+          : mins <= 10 ? "فاضل " + mins + " دقايق"
+          : "فاضل " + mins + " دقيقة";
+      }
+      err.textContent = "لازم تستني الساعة 12:12 الظهر بتوقيت القاهرة… " + left + ".";
     }
     update();
     if(waitTimer) clearInterval(waitTimer);
