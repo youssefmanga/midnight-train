@@ -611,8 +611,8 @@
       return Date.now() + 2 * 60 * 60 * 1000;
     }
   }
-  /* مؤقتًا للاختبار: القفل الزمني معطّل، والرمز الصح يفتح في أي وقت */
-  var TIME_LOCK_ENABLED = false;
+  /* القفل الزمني مفعّل: الرمز الصح مش هيفتح قبل 11:55 بالليل بتوقيت القاهرة */
+  var TIME_LOCK_ENABLED = true;
   function isUnlocked(){ return !TIME_LOCK_ENABLED || cairoWallNow() >= unlockWall; }
   var waitTimer = null;
   function showWaitNote(){
