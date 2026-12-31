@@ -8,7 +8,7 @@
 <title>قطار منتصف الليل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Sans+KR:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Ma+Shan+Zheng&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#f6ecd9; --ink-dim:#d9cdb2; --gold:#e8b45a; --gold-2:#ffd98a;
@@ -154,6 +154,11 @@
   .trow{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;flex-wrap:wrap;
     border-top:1.5px dashed rgba(138,92,23,.4);font-size:16px}
   .trow b{color:#6b4712}
+  .trow:has(.brush-name){align-items:center}
+  .brush-name{font-family:"Nanum Brush Script","Ma Shan Zheng","Noto Sans KR",cursive;
+    font-size:clamp(42px,11vw,54px);font-weight:400;line-height:1;letter-spacing:.06em;
+    color:#5a3a0e;transform:rotate(-2deg);display:inline-block;
+    text-shadow:0 1px 0 rgba(255,255,255,.55)}
   .ticket .note{border-top:1.5px dashed rgba(138,92,23,.4);margin-top:6px;padding-top:14px;
     line-height:2.05;font-size:16.5px;font-weight:500;text-align:start;white-space:pre-line;min-height:120px}
   .cursor{display:inline-block;width:2px;height:1em;background:#a9761f;vertical-align:-2px;
@@ -273,7 +278,7 @@
       <span class="stamp">سنة سعيدة</span>
       <div class="express" dir="ltr">MIDNIGHT EXPRESS</div>
       <h2>تذكرة سفر إلى سنة جديدة</h2>
-      <div class="trow"><span>الاسم</span><b>سلوي يوسف السيد المحامي ❤️</b></div>
+      <div class="trow"><span>الاسم</span><b class="brush-name" dir="ltr" lang="ko">소코</b></div>
       <div class="trow"><span>وجهة الرحلة</span><b>أيام أحلى وذكريات أجمل</b></div>
       <div class="note" id="ticketNote"><span id="typed"></span><span class="cursor" id="cursor"></span></div>
     </div>
@@ -781,14 +786,7 @@
 
   /* ---------------- المحطة الأخيرة ---------------- */
   var fireworksOn = false;
-  var ticketText = [
-    "كل سنة وإنتِ من الناس اللي وجودهم بيخلّي الدنيا ألطف.",
-    "أتمنى السنة دي تجيبلك راحة لقلبك، وفرحة تستاهليها، وأيام متضطريش فيها تخبي زعلك ورا ضحكتك.",
-    "ولو ليا أمنية صغيرة في السنة الجديدة، فهي إننا نعرف نحافظ على الحاجات الحلوة اللي بينا، ونعدّي أي زعل من غير ما نخسر بعض.",
-    "أنا مش مستني السنة تتغير عشان أقولك إنك غالية، بس يمكن نص الليل فرصة حلوة أفكرك بده.",
-    "كل سنة وإنتِ بخير، ويا رب أفضل أشوف ضحكتك كتير.",
-    "أنا مش عايز سنة جديدة وخلاص… أنا عايز لما نبص ورا بعد سنة، نكون مبسوطين إننا مدّيناش الزعل فرصة ياخد مننا حاجات حلوة. ❤️"
-  ].join("\n\n");
+  var ticketText = "كل سنة وإنتِ طيبة يا رب ❤️🎉\nيارب السنة الجديدة تكون سنة حلوة عليكي، مليانة فرحة ونجاح وراحة بال، وتحققي فيها كل اللي نفسك فيه، وتفضلي دايمًا مبسوطة وضحكتك منورة وشك. ويا رب كل أيامك الجاية تكون أحلى من اللي فاتت، وتكون سنة كلها خير وحاجات تفرّح قلبك ❤️";
   $("ticketNote").setAttribute("aria-label", ticketText);
   var typeTimer = null, typing = false;
 
